@@ -47,10 +47,6 @@ if(${IDF_TARGET} STREQUAL "esp32s31")
     endif()
 endif()
 
-# "main" implicitly requires every discovered component; the display uses the
-# LVGL renderer, so keep the TFT-based screen-framework out of the build.
-list(APPEND EXCLUDE_COMPONENTS screen-framework)
-
 # Compute project (output binary) name from the device selection.
 # ALL_DEVICES_ENABLED_DEVICES and ALL_DEVICES_APP_NAME may be passed as -D flags;
 # this mirrors the three-way logic in enabled_devices.cmake / enabled_devices.gni.
